@@ -1,75 +1,66 @@
-const items = [
+const catalogItems = [
+  {
+    id: "FF-110",
+    name: "110 Алмаз",
+    type: "Diamonds",
+    region: "СНГ",
+    price: "9.90 Сомон"
+  },
+  {
+    id: "FF-341",
+    name: "341 Алмаз",
+    type: "Diamonds",
+    region: "СНГ",
+    price: "29.90 Сомон"
+  },
+  {
+    id: "FF-572",
+    name: "572 Алмаз",
+    type: "Diamonds",
+    region: "СНГ",
+    price: "49.90 Сомон"
+  },
+  {
+    id: "FF-1166",
+    name: "1166 Алмаз",
+    type: "Diamonds",
+    region: "СНГ",
+    price: "93.90 Сомон"
+  },
+  {
+    id: "FF-2398",
+    name: "2398 Алмаз",
+    type: "Diamonds",
+    region: "СНГ",
+    price: "175.90 Сомон"
+  },
+  {
+    id: "FF-6160",
+    name: "6160 Алмаз",
+    type: "Diamonds",
+    region: "СНГ",
+    price: "459.90 Сомон"
+  },
   {
     id: "V-LIGHT",
-    name: "Ваучер Лайт",
-    category: "Voucher",
-    period: "Намуди Light",
-    note: "Дастрасии сабук ва зуд",
-    price: "5.60 сомонӣ"
+    name: "Валчер Лайт",
+    type: "Voucher",
+    region: "СНГ",
+    price: "5.90 Сомон"
   },
   {
     id: "V-WEEK",
-    name: "Ваучер Ҳафта",
-    category: "Voucher",
-    period: "7 рӯз",
-    note: "Барои истифодаи ҳафтаина",
-    price: "16.30 сомонӣ"
+    name: "Валчер Ҳафта",
+    type: "Voucher",
+    region: "СНГ",
+    price: "17.90 Сомон"
   },
   {
     id: "V-MONTH",
-    name: "Ваучер Моҳона",
-    category: "Voucher",
-    period: "30 рӯз",
-    note: "Барои истифодаи пурраи моҳона",
-    price: "65 сомонӣ"
-  },
-  {
-    id: "LVL-6",
-    name: "Level 6",
-    category: "Level Up",
-    period: "Сатҳи 6",
-    note: "Level Up / Пропуск",
-    price: "5 сомонӣ"
-  },
-  {
-    id: "LVL-10",
-    name: "Level 10",
-    category: "Level Up",
-    period: "Сатҳи 10",
-    note: "Level Up / Пропуск",
-    price: "8 сомонӣ"
-  },
-  {
-    id: "LVL-15",
-    name: "Level 15",
-    category: "Level Up",
-    period: "Сатҳи 15",
-    note: "Level Up / Пропуск",
-    price: "8 сомонӣ"
-  },
-  {
-    id: "LVL-20",
-    name: "Level 20",
-    category: "Level Up",
-    period: "Сатҳи 20",
-    note: "Level Up / Пропуск",
-    price: "8 сомонӣ"
-  },
-  {
-    id: "LVL-25",
-    name: "Level 25",
-    category: "Level Up",
-    period: "Сатҳи 25",
-    note: "Level Up / Пропуск",
-    price: "8 сомонӣ"
-  },
-  {
-    id: "LVL-30",
-    name: "Level 30",
-    category: "Level Up",
-    period: "Сатҳи 30",
-    note: "Level Up / Пропуск",
-    price: "14 сомонӣ"
+    name: "Валчер Моҳ",
+    type: "Voucher",
+    region: "СНГ",
+    price: "69.90 Сомон"
   }
 ];
 
@@ -82,21 +73,22 @@ const directSendLinks = document.getElementById("direct-send-links");
 const sendWaBtn = document.getElementById("send-wa-btn");
 const sendTgBtn = document.getElementById("send-tg-btn");
 
-function renderItems(categoryFilter = "all") {
-  const list = categoryFilter === "all"
-    ? items
-    : items.filter((item) => item.category === categoryFilter);
+function renderCatalog(filterType = "all") {
+  const list = filterType === "all"
+    ? catalogItems
+    : catalogItems.filter((item) => item.type === filterType);
 
   grid.innerHTML = list.map((item) => `
     <article class="diamond-card">
       <div>
         <div class="diamond-top">
-          <span class="cert">${item.category}</span>
-          <span class="cert">${item.period}</span>
+          <span class="cert">Free Fire ${item.region}</span>
+          <span class="cert">${item.type === "Diamonds" ? "Алмаз" : "Ваучер"}</span>
         </div>
         <h3 class="diamond-title">${item.name}</h3>
         <ul class="specs">
-          <li><strong>Тавсиф:</strong> ${item.note}</li>
+          <li><strong>Регион:</strong> ${item.region} (бо ID)</li>
+          <li><strong>Тасдиқ:</strong> Пас аз чеки Душанбе Сити</li>
         </ul>
       </div>
       <div>
@@ -104,9 +96,9 @@ function renderItems(categoryFilter = "all") {
         <button
           class="btn btn-outline select-btn"
           style="width:100%;margin-top:10px;"
-          data-info="${item.name} — ${item.price}"
+          data-choice="${item.name} (${item.region}) — ${item.price}"
         >
-          Интихоб барои дархост
+          Интихоб ва партофтани ID
         </button>
       </div>
     </article>
@@ -114,7 +106,7 @@ function renderItems(categoryFilter = "all") {
 
   document.querySelectorAll(".select-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      selectedInput.value = btn.dataset.info;
+      selectedInput.value = btn.dataset.choice;
       document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
     });
   });
@@ -124,32 +116,35 @@ filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     filterButtons.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    renderItems(btn.dataset.category);
+    renderCatalog(btn.dataset.type);
   });
 });
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const chosen = selectedInput.value.trim() || "Дархости умумӣ / Ёрӣ";
+  const playerId = document.getElementById("player-id").value.trim();
+  const playerNick = document.getElementById("player-nick").value.trim() || "Нишон дода нашудааст";
+  const choice = selectedInput.value.trim();
+  const contactInfo = document.getElementById("contact-info").value.trim();
   const note = document.getElementById("message").value.trim();
 
   const text =
-    `Салом DIAMEX!%0A` +
-    `Ном: ${encodeURIComponent(name)}%0A` +
-    `Алоқа: ${encodeURIComponent(phone)}%0A` +
-    `Интихоб: ${encodeURIComponent(chosen)}%0A` +
+    `Салом DIAMEX! Фармоиши нав (СНГ):%0A` +
+    `Баста: ${encodeURIComponent(choice)}%0A` +
+    `ID: ${encodeURIComponent(playerId)}%0A` +
+    `Ном/Ник: ${encodeURIComponent(playerNick)}%0A` +
+    `Алоқа: ${encodeURIComponent(contactInfo)}%0A` +
     `Корт: 9762 0002 2849 7227 (Душанбе Сити)%0A` +
-    (note ? `Матн/Мушкилот: ${encodeURIComponent(note)}` : "");
+    (note ? `Эзоҳ/Мушкилот: ${encodeURIComponent(note)}%0A` : "") +
+    `Чекро ҳозир мепартоям, пас аз тасдиқ алмазро гузаронед.`;
 
   sendWaBtn.href = `https://wa.me/992075753883?text=${text}`;
   sendTgBtn.href = `https://t.me/rustam_ez`;
   directSendLinks.style.display = "flex";
 
   statusMsg.textContent =
-    `Паём омода шуд! Барои фиристодан ба WhatsApp ё Telegram тугмаи поёнро пахш кунед.`;
+    `Дархост барои ID ${playerId} омода шуд! Тугмаи WhatsApp ё Telegram-ро пахш кунед ва чеки Душанбе Сити-ро фиристед.`;
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
-renderItems();
+renderCatalog();
