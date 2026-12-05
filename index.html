@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIAMEX | Free Fire Top Up</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #168cff;
+  --cyan: #00e5ff;
+  --bg: #050914;
+  --card: #0d1729;
+  --text: #f5f9ff;
+  --muted: #9aabc2;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5,9,20,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #142944;
+}
+.nav {
+  max-width: 1150px;
+  margin: auto;
+  padding: 17px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.logo {
+  font-family: Orbitron, sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--cyan);
+  text-shadow: 0 0 18px #008cff;
+}
+.navlinks { display: flex; gap: 20px; flex-wrap: wrap; }
+.navlinks a { color: #c8d8ed; font-size: 13px; }
+.navlinks a:hover { color: var(--cyan); }
+
+.hero {
+  max-width: 1150px;
+  margin: auto;
+  padding: 75px 20px 65px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #063b70 0%, transparent 65%);
+}
+.tag {
+  display: inline-block;
+  border: 1px solid #167fff;
+  color: var(--cyan);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(38px, 8vw, 75px);
+  margin: 22px 0;
+  text-shadow: 0 0 28px #087dff;
+}
+.hero h1 span { color: var(--cyan); }
+.hero p { color: var(--muted); line-height: 1.8; }
+.main-btn {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(100deg,#0875ff,#00cfff);
+  box-shadow: 0 0 25px #087dff55;
+}
+.section {
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 20px;
+}
+.section-title {
+  font-family: Orbitron, sans-serif;
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+.section-desc { color: var(--muted); margin-bottom: 25px; }
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 17px;
+}
+.product {
+  background: linear-gradient(145deg,#101f37,#091323);
+  border: 1px solid #19375a;
+  border-radius: 17px;
+  padding: 23px 17px;
+  text-align: center;
+  transition: .25s;
+}
+.product:hover {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 25px #008cff25;
+}
+.product .emoji { font-size: 39px; margin-bottom: 12px; }
+.product h3 { font-size: 16px; margin-bottom: 10px; }
+.price {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin: 12px 0;
+}
+.product button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 9px;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(100deg,#0875ff,#00bfff);
+  cursor: pointer;
+}
+.product button:hover { filter: brightness(1.2); }
+
+.order-box {
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 25px;
+  background: var(--card);
+  border: 1px solid #1c3c60;
+  border-radius: 18px;
+}
+.order-box h2 {
+  font-family: Orbitron, sans-serif;
+  margin-bottom: 18px;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #20344d;
+  color: #dceaff;
+}
+.remove {
+  border: 0;
+  background: transparent;
+  color: #ff647c;
+  cursor: pointer;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.total strong { color: var(--cyan); }
+label { display: block; margin: 14px 0 7px; color: #c8d8ed; }
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #24466c;
+  border-radius: 10px;
+  outline: none;
+  background: #07101e;
+  color: white;
+  font-size: 15px;
+}
+input:focus { border-color: var(--cyan); }
+.submit {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(100deg,#0875ff,#00cfff);
+  color: white;
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+}
+.payment {
+  background: linear-gradient(140deg,#102746,#091323);
+  border: 1px solid #1d4c79;
+  border-radius: 17px;
+  padding: 24px;
+  line-height: 2;
+}
+.payment strong { color: var(--cyan); }
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 15px;
+}
+.contact {
+  display: block;
+  text-align: center;
+  padding: 20px;
+  border-radius: 13px;
+  background: #101d31;
+  border: 1px solid #23456a;
+}
+.contact strong { color: var(--cyan); }
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #8194ad;
+  border-top: 1px solid #142944;
+  line-height: 2;
+}
+.notice {
+  color: #ffc96b;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+@media(max-width:600px) {
+  .nav { flex-direction: column; }
+  .navlinks { justify-content: center; gap: 13px; }
+  .hero { padding-top: 55px; }
+  .section { padding: 35px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">DIAMEX</div>
+    <div class="navlinks">
+      <a href="#diamonds">Алмос</a>
+      <a href="#vouchers">Ваучер</a>
+      <a href="#levelup">Level Up</a>
+      <a href="#order">Фармоиш</a>
+      <a href="#contact">Тамос</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="tag">FREE FIRE TOP UP</div>
+  <h1>DIAM<span>EX</span></h1>
+  <p>Алмос ва ваучерҳои Free Fire бо фармоиши осон.<br>
+  Маҳсулоти дилхоҳатро интихоб кун ва фармоиш деҳ!</p>
+  <a href="#diamonds" class="main-btn">ХАРИДАНИ АЛМОС</a>
+</section>
+
+<section class="section" id="diamonds">
+  <h2 class="section-title">💎 DIAMONDS</h2>
+  <p class="section-desc">Маҷмӯаи алмосҳоро интихоб намо.</p>
+  <div class="products" id="diamondProducts"></div>
+</section>
+
+<section class="section" id="vouchers">
+  <h2 class="section-title">🎟️ VOUCHERS</h2>
+  <p class="section-desc">Ваучери дилхоҳатро интихоб кун.</p>
+  <div class="products" id="voucherProducts"></div>
+</section>
+
+<section class="section" id="levelup">
+  <h2 class="section-title">⚡ LEVEL UP PASS</h2>
+  <p class="section-desc">6 варианти Level Up Pass.</p>
+  <div class="products" id="levelProducts"></div>
+</section>
+
+<section class="section" id="order">
+  <div class="order-box">
+    <h2>🛒 ФАРМОИШИ ТУ</h2>
+    <div id="cart">
+      <p style="color:#9aabc2">Ҳоло ягон маҳсулот интихоб нашудааст.</p>
+    </div>
+
+    <div class="total">
+      <span>Ҳамагӣ:</span>
+      <strong id="total">0.00 сомонӣ</strong>
+    </div>
+
+    <form id="orderForm">
+      <label for="playerId">Free Fire Player ID</label>
+      <input id="playerId" type="text" inputmode="numeric"
+        placeholder="Масалан: 123456789" required>
+
+      <label for="customerName">Номи фармоишгар</label>
+      <input id="customerName" type="text"
+        placeholder="Номи худро навис" required>
+
+      <button class="submit" type="submit">
+        ФАРМОИШ ТАВАССУТИ WHATSAPP
+      </button>
+    </form>
+    <p class="notice">
+      Пас аз пахш кардани тугма WhatsApp кушода мешавад.
+      Фармоиш баъд аз тасдиқи маъмур қабул мешавад.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="payment">
+  <h2 class="section-title">💳 ТАРЗИ ПАРДОХТ</h2>
+  <p class="section-desc">Маълумоти пардохт.</p>
+  <div class="payment">
+    <p>Бонк: <strong>Dushanbe City</strong></p>
+    <p>Рақами телефон: <strong>+992 075753883</strong></p>
+    <p class="notice">
+      Пеш аз пардохт бо маъмур тамос гир ва маълумоти фармоишро тасдиқ кун.
+      Пардохт ба таври автоматӣ санҷида намешавад.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2 class="section-title">📞 БО МО ТАМОС ГИР</h2>
+  <p class="section-desc">Агар савол ё мушкил дошта бошӣ, ба мо навис.</p>
+  <div class="contacts">
+    <a class="contact" href="https://t.me/rustam_ez" target="_blank">
+      <div style="font-size:30px">✈️</div>
+      <strong>TELEGRAM</strong>
+      <p>@rustam_ez</p>
+    </a>
+    <a class="contact" href="https://wa.me/992075753883" target="_blank">
+      <div style="font-size:30px">💬</div>
+      <strong>WHATSAPP</strong>
+      <p>+992 075753883</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">DIAMEX</div>
+  <p>FREE FIRE TOP UP STORE</p>
+  <p>© 2026 DIAMEX. All rights reserved.</p>
+</footer>
+
+<script>
+const diamonds = [
+  { name: "100 Diamonds", price: 9.90, emoji: "💎" },
+  { name: "310 Diamonds", price: 29, emoji: "💎" },
+  { name: "520 Diamonds", price: 49, emoji: "💎" },
+  { name: "1060 Diamonds", price: 95, emoji: "💎" },
+  { name: "2180 Diamonds", price: 180, emoji: "💎" }
+];
+
+const vouchers = [
+  { name: "Lite Voucher", price: 5.90, emoji: "🎟️" },
+  { name: "Weekly Voucher", price: 16.90, emoji: "🎫" },
+  { name: "Monthly Voucher", price: 67.90, emoji: "🏆" }
+];
+
+const levelUps = [
+  { name: "Level 6 Pass", price: 5, emoji: "⚡" },
+  { name: "Level 10 Pass", price: 8, emoji: "⚡" },
+  { name: "Level 15 Pass", price: 8, emoji: "⚡" },
+  { name: "Level 20 Pass", price: 8, emoji: "⚡" },
+  { name: "Level 25 Pass", price: 8, emoji: "⚡" },
+  { name: "Level 30 Pass", price: 14, emoji: "⚡" }
+];
+
+let cart = [];
+
+function renderProducts(items, containerId) {
+  const container = document.getElementById(containerId);
+
+  container.innerHTML = items.map((item, index) => `
+    <div class="product">
+      <div class="emoji">${item.emoji}</div>
+      <h3>${item.name}</h3>
+      <div class="price">${item.price.toFixed(2)} сомонӣ</div>
+      <button onclick="addToCart('${item.name}', ${item.price})">
+        + ИНТИХОБ КАРДАН
+      </button>
+    </div>
+  `).join("");
+}
+
+function addToCart(name, price) {
+  cart.push({ name, price });
+  renderCart();
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function renderCart() {
+  const cartBox = document.getElementById("cart");
+  const totalBox = document.getElementById("total");
+
+  if (cart.length === 0) {
+    cartBox.innerHTML =
+      '<p style="color:#9aabc2">Ҳоло ягон маҳсулот интихоб нашудааст.</p>';
+  } else {
+    cartBox.innerHTML = cart.map((item, index) => `
+      <div class="cart-item">
+        <span>${item.name}</span>
+        <span>
+          ${item.price.toFixed(2)} см
+          <button class="remove" onclick="removeItem(${index})">✕</button>
+        </span>
+      </div>
+    `).join("");
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+  totalBox.textContent = total.toFixed(2) + " сомонӣ";
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const playerId = document.getElementById("playerId").value.trim();
+  const customerName = document.getElementById("customerName").value.trim();
+
+  if (cart.length === 0) {
+    alert("Аввал маҳсулот интихоб кун!");
+    return;
+  }
+
+  if (!/^[0-9]{5,15}$/.test(playerId)) {
+    alert("Player ID бояд аз 5 то 15 рақам бошад.");
+    return;
+  }
+
+  if (customerName.length < 2) {
+    alert("Лутфан номи худро дуруст навис.");
+    return;
+  }
+
+  const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+  let message = "Салом DIAMEX! Ман фармоиш додан мехоҳам.%0A%0A";
+  message += "Ном: " + encodeURIComponent(customerName) + "%0A";
+  message += "Player ID: " + encodeURIComponent(playerId) + "%0A%0A";
+  message += "Маҳсулот:%0A";
+
+  cart.forEach((item, index) => {
+    message += (index + 1) + ". " +
+      encodeURIComponent(item.name) + " — " +
+      item.price.toFixed(2) + " сомонӣ%0A";
+  });
+
+  message += "%0AҲамагӣ: " + total.toFixed(2) + " сомонӣ";
+
+  const whatsappNumber = "992075753883";
+  window.open(
+    "https://wa.me/" + whatsappNumber + "?text=" + message,
+    "_blank"
+  );
+});
+
+renderProducts(diamonds, "diamondProducts");
+renderProducts(vouchers, "voucherProducts");
+renderProducts(levelUps, "levelProducts");
+renderCart();
+</script>
+
+</body>
+</html>
